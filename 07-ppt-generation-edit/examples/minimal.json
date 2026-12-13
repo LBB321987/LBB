@@ -1,0 +1,19 @@
+{
+  "notice": "SYNTHETIC EXAMPLE ONLY - not an official case result, not a prepared answer",
+  "challenge_id": "ppt-6ad93034",
+  "input_example": {
+    "case.json": {
+      "case_id": "SYNTHETIC-EXAMPLE",
+      "output_contract": {
+        "main_result": ""
+      }
+    },
+    "task.md": "Synthetic self-test only.",
+    "material": "Protein A activates Protein B. Group,Value\nControl,1.2\nTreated,3.4"
+  },
+  "call": "python scripts/pipeline.py selftest",
+  "output_example": {
+    "status": "partial or success depending on real material",
+    "artifacts": "see README.md Outputs section"
+  }
+}
