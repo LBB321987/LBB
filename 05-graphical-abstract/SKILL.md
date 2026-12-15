@@ -1,54 +1,33 @@
 ---
-name: 05-graphical-abstract
-description: 在单页内把研究问题、方法、核心结果、结论压成自洽视觉语言，每个面板、颜色与数值都能回到原始材料。 当用户要求依据真实科研材料生成可编辑、可追溯、可复核的交付物时使用。
-agent_created: true
+name: auditable-graphical-abstracts
+description: >-
+  从真实论文、实验记录和研究结果制作或修改单页科研 Graphical Abstract，需组织研究问题→方法→核心结果→受限结论、保留条件/数值/图例来源并输出可编辑分层 SVG/PDF/PNG 和可复核记录时使用。不要用于普通数据图、详细生物通路、装置装配/技术路线、论文正文、统计推断、期刊封面或艺术海报。
 ---
 
-# Graphical Abstract（图形摘要）
+# 可审计的单页 Graphical Abstract
 
-Official challenge ID: `graphical-abstract-7030fff2`. Organizer workorder: `graphical_abstract`. Station: https://play.bohrium.com/station/zzu/p2
+## 从证据到视觉主线
 
-## Purpose
+1. 阅读 `/input/case.json`、`/input/task.md`（及可能的 `/task.md`）和全部实际论文/图表/补充材料；PDF 必须实际解析。不能把整个正文图简单缩小拼贴，也不能补原文没有的数字、机制、结论或条件。
+2. 先 `run` 保存输入清单与 partial result；阅读 references 和 synthetic 示例。示例不是正式案例输出。
+3. 在 `/app/work/figure_spec.json` 中填写 `kind=graphical_abstract` 和 story 四项：question、method、result、conclusion。每项有简洁 text 和 source_ids，结论保留研究对象、条件、限定词与不确定性。核心结果必须来自材料，不能把相关写成因果、把局部结论推广到所有人群/体系。
+4. 默认 story 模式生成四段带编号和阅读方向的可编辑面板，适合简洁单页摘要。若任务需要分子/细胞/材料/器件图元、空间关系、数据编码或定制多面板，设 `layout.custom=true`，用 sourced nodes/edges/groups/charts 构建场景，同时仍保留 story 四项作为审计主线。图例、比例尺、单位和数值必须来自材料；无定量依据的面积/颜色不能暗示效应大小。
+5. 显式安排视觉焦点和阅读顺序，避免密集文字；不要为简洁省略会改变结论的实验条件。自动 story 面板不自动选择科学图标，定制图形的语义由 Agent 从材料提取。
+6. `render` 后实际查看 PNG，检查单页可读性、文本换行、方向、遮挡、颜色/灰度可辨性和条件保留；对照 source_map 逐项核验。所有实质修改写 before/after/reason/source_ids，再重跑。
+7. result.json 保留 case_id 和完整 output_contract，诚实标明 completed/partial/failed、主 SVG、预览、来源、不确定性和修改记录。重复运行应得到逐字节一致 SVG。
 
-在单页内把研究问题、方法、核心结果、结论压成自洽视觉语言，每个面板、颜色与数值都能回到原始材料。
+```bash
+python /skills/weekly-skill/scripts/render_figure.py run --input-dir /input --work-dir /app/work --output-dir /app/output
+# Agent 根据实际材料完成 /app/work/figure_spec.json 后
+python /skills/weekly-skill/scripts/render_figure.py render --input-dir /input --work-dir /app/work --output-dir /app/output --spec /app/work/figure_spec.json
+```
 
-## When to use
+校验强制四项 story 及来源，并提示结果不够具体；story 默认模式与自定义图元互斥，防止意外叠图。自动检查不证明摘要完整性、因果解释或期刊适配。SVG 为编辑主文件；PDF/PNG 是同 scene 平行预览，PDF 字体未独立预检且不承诺 CMYK。
 
-用户要求为论文、基金申请或成果汇报制作单页图形摘要，并要求保留可编辑源文件与图例/单位/条件标注时使用。
+退出码 0 为产物可用（可 partial），2 为缺 spec/校验失败，1 为不可恢复渲染异常。预览失败保留可用 SVG 和限制说明。
 
-## Domain method
+```bash
+PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v
+```
 
-四要素关键词分派（问题/方法/结果/结论）→ 单页四象限版面约束 → 颜色编码与图例绑定 → 数值与单位只取原文 → 可编辑源+预览+导出+编辑重绘 → 覆盖度与画布检查。
-
-## Runtime workflow
-
-1. Run `python scripts/pipeline.py inspect --input /input --work /app/work --output /app/output` immediately. It indexes every real input file and writes an honest partial `result.json`. If `task.md` requires `/app/submission/SKILL.md`, the pipeline copies this installed Skill there unchanged.
-2. Read `/app/work/manifest.json`, `/app/work/source_blocks.json` and `/app/work/task.md`. Only facts present in those real files may enter a deliverable. Never use a filename, label or topic name as a substitute for reading content.
-3. Run `python scripts/pipeline.py build --work /app/work --output /app/output`. This deterministic pipeline applies the domain method above and writes every artifact listed under Outputs.
-4. Run `python scripts/pipeline.py validate --work /app/work --output /app/output`. Read `/app/output/validation_report.json` and fix any real failure by re-running build; if a failure cannot be resolved, keep `partial`/`blocked` and describe it in `uncertainty`.
-5. Run `python scripts/pipeline.py finalize --work /app/work --output /app/output`. The resulting `result.json` keeps every original `output_contract` field plus `case_id`, `status`, `sources`, `uncertainty`, `change_records`, `artifacts` and `validation`.
-6. Re-read `result.json` and verify every artifact path really exists. Never claim success when validation failed, a required renderer was unavailable, or a source file could not be parsed.
-
-## Inputs
-
-`/input/case.json` (may contain `output_contract`), `/input/task.md`, and the real material files supplied by the organizer (PDF, text, CSV/TSV, JSON, images, starting deck or template). PDF text uses PyMuPDF then `pdftotext`; scanned PDFs require an available OCR tool and are otherwise marked `blocked`/`unverified`.
-
-## Outputs
-
-figure/figure.svg, figure/figure.png, figure/figure.pdf, figure/primitive_model.json, figure/data_binding.json, figure/export_check.json, figure/redraw_check.json, figure/redraw/*
-
-Plus `result.json` and `validation_report.json` under `/app/output`. All editable figure/slide sources keep selectable Unicode text; PNG files are real rasterizations of the same primitive/slide model (layout previews), and a PDF is produced by an available renderer or by the bundled stdlib exporter with its limitation recorded.
-
-## Failure handling
-
-- Missing `case.json`, empty `task.md`, unreadable PDF, missing numeric table, absent organizer template, or missing Office renderer are recorded as uncertainty; status is downgraded rather than overstated.
-- No scientific entity, value, unit, figure number, benchmark score or software state is invented. A partial result must identify its limits.
-- All bundled validators use Python 3.9+ standard library only. Optional `python-pptx`, `cairosvg`, `rsvg-convert`, `inkscape`, `soffice` and PyMuPDF are used when present and their absence is disclosed.
-
-## Minimal example
-
-`examples/minimal.json` is synthetic and explicitly not an official case result. Verify with `python scripts/pipeline.py selftest` and `python scripts/specialist.py --selftest`.
-
-## Submission boundary
-
-Submit only this Skill and its UTF-8 text resources. The organizer supplies the three fixed cases, the baseline comparison and the evaluation results. Do not bundle prepared formal answers, hidden-case outputs, invented scores, credentials or fabricated traces. `SUBMISSION.md` explains the work; put a real public `GITHUB_URL.txt` in the submission root only after the linked directory is publicly readable.
+明确 synthetic 示例与测试覆盖正常导出、确定性、缺 spec 非零、校验失败非零和不确定性部分成功。

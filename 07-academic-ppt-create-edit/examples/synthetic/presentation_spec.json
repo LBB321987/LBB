@@ -1,0 +1,136 @@
+{
+  "spec_version": "1.0",
+  "case_id": "synthetic-minimal-001",
+  "title": "Synthetic queue study (minimal interface example)",
+  "mode": "generate",
+  "requirements": {
+    "audience": "synthetic peer-review audience",
+    "goal": "Check whether the claim stays within the toy evidence",
+    "duration_minutes": 6,
+    "slide_count": 6,
+    "language": "en"
+  },
+  "audience_analysis": {
+    "goal": "Help reviewers distinguish the observed toy result from production claims",
+    "prior_knowledge": "Basic queue scheduling; no knowledge of this toy generator",
+    "concerns": ["baseline fairness", "external validity", "known service sizes"]
+  },
+  "slides": [
+    {
+      "slide_id": "s01",
+      "slide_type": "title",
+      "title": "A Toy Queue Scheduling Study",
+      "claim": "",
+      "bullets": [{"text": "Synthetic minimal example — not a formal case", "sources": []}],
+      "evidence": [],
+      "visuals": [],
+      "timing_seconds": 30,
+      "notes": {"opening": "Frame this as an interface test.", "explanation": "State that every observation comes from fabricated teaching material.", "transition": "Begin with the narrow research question.", "qa_cues": []}
+    },
+    {
+      "slide_id": "s02",
+      "slide_type": "problem",
+      "title": "Can size-aware order reduce toy queue waiting?",
+      "claim": "The question compares waiting without adding computing resources.",
+      "bullets": [
+        {"text": "Comparator: first-in-first-out scheduling", "sources": ["e_problem"]},
+        {"text": "Scope: synthetic service queues only", "sources": ["e_problem"]}
+      ],
+      "evidence": [{"id": "e_problem", "source_id": "paper", "section": "Problem", "locator": "Problem, paragraph 1", "quote": "The study asks whether a size-aware rule can reduce median queue time relative to first-in-first-out scheduling.", "strength": "direct"}],
+      "visuals": [],
+      "timing_seconds": 60,
+      "notes": {"opening": "Define the comparison before the mechanism.", "explanation": "The baseline and resource constraint define what counts as an improvement; do not imply a production evaluation.", "transition": "Next identify what is held constant.", "qa_cues": ["Why median rather than mean? The material does not answer this; mark for follow-up."]}
+    },
+    {
+      "slide_id": "s03",
+      "slide_type": "method",
+      "title": "The comparison holds arrivals constant",
+      "claim": "Both rules receive identical arrival traces across 20 synthetic runs.",
+      "bullets": [
+        {"text": "Size-aware ranking uses estimated service size and arrival order", "sources": ["e_method"]},
+        {"text": "Same generator and arrival traces for both rules", "sources": ["e_method"]}
+      ],
+      "evidence": [{"id": "e_method", "source_id": "paper", "section": "Method", "locator": "Method, sentences 1–3", "quote": "Both rules are evaluated on the same 20 synthetic runs with identical arrival traces.", "strength": "direct"}],
+      "visuals": [],
+      "timing_seconds": 90,
+      "notes": {"opening": "Explain the controlled comparison.", "explanation": "Identical traces remove one source of variation, but known sizes and independent arrivals remain assumptions rather than established facts.", "transition": "With that design fixed, inspect the observed median.", "qa_cues": ["Service sizes are assumed known; do not claim an estimator was validated."]}
+    },
+    {
+      "slide_id": "s04",
+      "slide_type": "result",
+      "title": "Median queue time is lower in the toy runs",
+      "claim": "The reported medians are 12.0 s for baseline and 9.0 s for the toy method.",
+      "bullets": [
+        {"text": "Observed change: 12.0 s → 9.0 s", "sources": ["e_result"]},
+        {"text": "Reported relative reduction: 25.0%", "sources": ["e_relative"]}
+      ],
+      "evidence": [
+        {"id": "e_result", "source_id": "paper", "section": "Results", "locator": "Results, sentence 1", "quote": "The toy method reduced median queue time from 12.0 s to 9.0 s in 20 synthetic runs.", "strength": "direct"},
+        {"id": "e_relative", "source_id": "paper", "section": "Results", "locator": "Results, sentence 2", "quote": "The synthetic experiment reports a 25.0% reduction relative to the baseline.", "strength": "direct"}
+      ],
+      "visuals": [],
+      "timing_seconds": 90,
+      "notes": {"opening": "Read the two medians with units.", "explanation": "The 25.0% value is reported by the toy source; keep the run count visible and avoid adding significance or variability that was not reported.", "transition": "The scope qualifier determines the conclusion.", "qa_cues": ["No confidence interval is available in the material."]}
+    },
+    {
+      "slide_id": "s05",
+      "slide_type": "conclusion",
+      "title": "The conclusion is deliberately bounded",
+      "claim": "Within this setup, size-aware scheduling is associated with lower median queue time.",
+      "bullets": [
+        {"text": "Use association language, not a broad causal claim", "sources": ["e_conclusion"]},
+        {"text": "Next test: independently held-out workload traces", "sources": ["e_conclusion"]}
+      ],
+      "evidence": [{"id": "e_conclusion", "source_id": "paper", "section": "Conclusion", "locator": "Conclusion, both sentences", "quote": "Within this synthetic setup, size-aware scheduling is associated with lower median queue time. A justified next step is evaluation on independently held-out workload traces.", "strength": "direct"}],
+      "visuals": [],
+      "timing_seconds": 60,
+      "notes": {"opening": "Return to the original question.", "explanation": "Separate the bounded observation from the proposed next evaluation; the next step is not another completed result.", "transition": "Close with limitations before questions.", "qa_cues": ["Do not generalize to production workloads."]}
+    },
+    {
+      "slide_id": "s06",
+      "slide_type": "limitation",
+      "title": "Two assumptions block production generalization",
+      "claim": "Independent arrivals and known service sizes limit the claim to the toy generator.",
+      "bullets": [
+        {"text": "No production-workload performance is established", "sources": ["e_limit"]},
+        {"text": "No causal claim beyond this setup", "sources": ["e_limit"]}
+      ],
+      "evidence": [{"id": "e_limit", "source_id": "paper", "section": "Limitations", "locator": "Limitations, both sentences", "quote": "The generator assumes independent job arrivals and known service sizes. The study does not establish performance on production workloads, and the small synthetic design does not support causal claims beyond this setup.", "strength": "direct"}],
+      "visuals": [],
+      "timing_seconds": 30,
+      "notes": {"opening": "Name the assumptions explicitly.", "explanation": "These are boundaries of the evidence, not minor caveats; invite questions about tests that could relax them.", "transition": "Move to evidence-linked questions.", "qa_cues": ["Production external validity", "Service-size estimation"]}
+    }
+  ],
+  "backup_slides": [
+    {
+      "slide_id": "b01",
+      "slide_type": "backup",
+      "title": "Backup: what the method assumes",
+      "claim": "Known service size is an assumption, not a validated estimator result.",
+      "bullets": [{"text": "Independent job arrivals are also assumed", "sources": ["e_backup_limit"]}],
+      "evidence": [{"id": "e_backup_limit", "source_id": "paper", "section": "Limitations", "locator": "Limitations, sentence 1", "quote": "The generator assumes independent job arrivals and known service sizes.", "strength": "direct"}],
+      "visuals": [],
+      "timing_seconds": 45,
+      "notes": {"opening": "Use only when mechanism assumptions are challenged.", "explanation": "Answer with the assumption and its consequence; do not invent an estimation procedure.", "transition": "Return to the questioner.", "qa_cues": []}
+    },
+    {
+      "slide_id": "b02",
+      "slide_type": "backup",
+      "title": "Backup: scope of the numerical result",
+      "claim": "The 20-run observation comes only from the supplied toy generator.",
+      "bullets": [{"text": "No uncertainty interval is supplied", "sources": ["e_backup_result"]}],
+      "evidence": [{"id": "e_backup_result", "source_id": "paper", "section": "Results", "locator": "Results, sentences 1 and 3", "quote": "The toy method reduced median queue time from 12.0 s to 9.0 s in 20 synthetic runs. The synthetic experiment reports a 25.0% reduction relative to the baseline. These observations apply only to the supplied toy generator.", "strength": "direct"}],
+      "visuals": [],
+      "timing_seconds": 45,
+      "notes": {"opening": "Use for statistical or external-validity questions.", "explanation": "The source supports the run count and scope; the absence of an interval remains an explicit uncertainty.", "transition": "Return to the main conclusion.", "qa_cues": []}
+    }
+  ],
+  "qa_plan": [
+    {"question": "Is the baseline compared on the same traces?", "answer_points": ["Yes; both rules use identical arrival traces in the toy setup."], "evidence_refs": ["e_method"], "backup_slide_id": null},
+    {"question": "Can this be generalized to production workloads?", "answer_points": ["No; production performance is not established.", "Held-out traces are a proposed next step."], "evidence_refs": ["e_limit", "e_conclusion"], "backup_slide_id": "b02"},
+    {"question": "How are unknown service sizes estimated?", "answer_points": ["The material assumes known service sizes and supplies no estimator result."], "evidence_refs": ["e_backup_limit"], "backup_slide_id": "b01"}
+  ],
+  "format_rules": {"title_font_size": 28, "body_font_size": 18, "min_body_font_size": 14, "slide_numbers": true, "footer": "SYNTHETIC MINIMAL EXAMPLE", "apply_to_all_slides": true},
+  "version": {"id": "v1", "parent_id": null, "change_request": "Create the synthetic minimal interface example", "changes": [{"slide_id": "all", "before": "none", "after": "six main slides and two backups", "reason": "Exercise the complete rendering contract"}]},
+  "uncertainties": ["All scientific-looking content is fabricated solely for synthetic interface testing.", "No source figure is provided, so figure extraction and visual-claim correspondence are not exercised."]
+}

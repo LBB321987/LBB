@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "kind": "biological_pathway",
+  "title": "SYNTHETIC — compartment and interaction example",
+  "canvas": {"width": 1050, "height": 650, "dpi": 150},
+  "sources": [
+    {"id": "S1", "path": "task.md", "locator": "paragraph 1", "evidence": "Distinguish binding from activation and preserve direction."},
+    {"id": "S2", "path": "material.md", "locator": "paragraph 1, sentences 1–2", "evidence": "extracellular Ligand L binds Receptor R at the membrane. Receptor R then activates cytosolic Kinase K."}
+  ],
+  "groups": [
+    {"id": "extracellular", "label": "Extracellular", "kind": "compartment", "x": 60, "y": 100, "w": 900, "h": 120, "source_ids": ["S2"]},
+    {"id": "membrane", "label": "Membrane", "kind": "compartment", "x": 60, "y": 230, "w": 900, "h": 100, "fill": "#fff7ed", "source_ids": ["S2"]},
+    {"id": "cytosol", "label": "Cytosol", "kind": "compartment", "x": 60, "y": 340, "w": 900, "h": 180, "fill": "#f0fdf4", "source_ids": ["S2"]}
+  ],
+  "nodes": [
+    {"id": "ligand", "label": "Ligand L", "entity_type": "small_molecule", "name_verbatim": "Ligand L", "compartment": "extracellular", "shape": "ellipse", "x": 270, "y": 170, "w": 170, "h": 70, "source_ids": ["S2"]},
+    {"id": "receptor", "label": "Receptor R", "entity_type": "receptor", "name_verbatim": "Receptor R", "compartment": "membrane", "x": 520, "y": 280, "w": 180, "h": 75, "source_ids": ["S2"]},
+    {"id": "kinase", "label": "Kinase K", "entity_type": "protein", "name_verbatim": "Kinase K", "compartment": "cytosol", "x": 760, "y": 425, "w": 170, "h": 75, "source_ids": ["S2"]}
+  ],
+  "edges": [
+    {"id": "bind", "from": "ligand", "to": "receptor", "type": "binding", "label": "binds", "source_ids": ["S2"]},
+    {"id": "activate", "from": "receptor", "to": "kinase", "type": "activation", "label": "activates", "source_ids": ["S2"]}
+  ],
+  "metadata": {"assumptions": [], "uncertainties": []},
+  "changes": [{"action": "create", "target": "pathway", "before": null, "after": "three typed entities and binding→activation", "reason": "Synthetic source statements", "source_ids": ["S2"]}]
+}

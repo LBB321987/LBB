@@ -1,0 +1,11 @@
+{
+  "case_id": "synthetic-minimal-001",
+  "output_contract": {
+    "deliverable": "pptx path",
+    "page_evidence": "evidence map",
+    "render_previews": "PNG list",
+    "custom_flag": "preserve-this-value"
+  },
+  "synthetic": true,
+  "note": "Minimal interface fixture only; not an organizer case, whiteboard, or prepared formal answer."
+}

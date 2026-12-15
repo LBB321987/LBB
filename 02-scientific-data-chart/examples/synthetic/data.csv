@@ -1,0 +1,5 @@
+condition,response,series
+control,1.2,A
+treated,2.0,A
+control,1.5,B
+treated,2.7,B

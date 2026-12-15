@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "kind": "graphical_abstract",
+  "title": "SYNTHETIC — bounded four-part graphical abstract",
+  "canvas": {"width": 1400, "height": 650, "dpi": 150},
+  "sources": [
+    {"id": "S1", "path": "task.md", "locator": "paragraph 1", "evidence": "Preserve the stated condition and effect size."},
+    {"id": "S2", "path": "material.md", "locator": "paragraph 1, all sentences", "evidence": "The invented study asks whether Treatment T changes Response Y in Model M. The researchers apply Treatment T to Model M and measure Response Y. Under Condition C, Response Y is 2-fold higher than the comparator. The conclusion is limited to Model M under Condition C; no other population is claimed."}
+  ],
+  "story": {
+    "question": {"text": "Does Treatment T change Response Y in Model M?", "source_ids": ["S2"]},
+    "method": {"text": "Apply Treatment T to Model M; measure Response Y.", "source_ids": ["S2"]},
+    "result": {"text": "Under Condition C, Response Y is 2-fold higher than the comparator.", "source_ids": ["S2"]},
+    "conclusion": {"text": "Treatment T is associated with the observed response only in Model M under Condition C; no broader population is claimed.", "source_ids": ["S2"]}
+  },
+  "metadata": {"assumptions": [], "uncertainties": []},
+  "changes": [{"action": "create", "target": "four-panel story", "before": null, "after": "question→method→result→bounded conclusion", "reason": "Synthetic study material", "source_ids": ["S2"]}]
+}

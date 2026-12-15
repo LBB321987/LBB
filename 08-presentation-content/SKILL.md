@@ -1,54 +1,30 @@
 ---
-name: 08-presentation-content
-description: 按报告目标、听众、时长与页数重排材料：每页一个唯一主张并标注证据强度，附问答准备，取舍过程可复核。 当用户要求依据真实科研材料生成可编辑、可追溯、可复核的交付物时使用。
-agent_created: true
+name: academic-talk-organization-qa
+description: >-
+  按汇报目标、听众先验与质疑、固定时长和页数组织科研材料，形成页级唯一主张、叙事转场、非重复讲稿、证据强度、问答预案与备用页，并交付可编辑 PPTX 和真实预览；适用于组会、答辩、评审、项目汇报的内容组织。不用于论文精读/文献综述成稿、科研绘图的素材生产、纯学术写作润色、无听众约束的一般美化或编造问答事实。
 ---
 
-# 学术汇报内容组织
+# 学术汇报内容组织：听众—时长—主张—问答闭环
 
-Official challenge ID: `challenge-20870c35`. Organizer workorder: `audience_aware_content_organization`. Station: https://play.bohrium.com/station/zzu/p2
+## 必须完成的工作流
 
-## Purpose
+1. 完整读取 `/input/case.json`、`/input/task.md` 和实际论文/材料/模板/起始稿，保留所有 `output_contract` 字段与 `case_id`。运行 `prepare`，只从实际来源提取事实；用 `inspect-pptx` 和 `pdf-pages` 核对真实槽位与图表。
+2. 在 spec 的 `audience_analysis` 明确：`goal`（汇报后要听众理解/认可/决定什么）、`prior_knowledge`、`concerns`。据此决定背景比例、术语解释、证据深度与页序，不按论文目录搬运。组会强调方法与进度风险，答辩强调创新与边界，评审强调结论及证据强度；以任务实际指定为准。
+3. 将固定主页数分配到问题—方法—关键证据—边界—结论，每页一个可讲主张。为每页设置 `timing_seconds`，主页总和不得超过时长，并留出现场转场余量；backup 不占用主页时长。每页备注写 opening、非重复 explanation、transition、qa_cues，使页序构成讲述路径而非段落列表。
+4. 每个主张、数字和图表都绑定 evidence ID、实际 PDF 页/章节/图表定位及连续 quote。标明 direct/derived/uncertain；证据不足时收窄结论，不用自信措辞掩盖。图表引用与页内结论必须对应。
+5. `qa_plan` 至少覆盖机制、数据/对照、局限三类高压力追问；每项含一致口径的 `answer_points`、全局 `evidence_refs`，必要时指向 `backup_slide_id`。备用页也必须有来源、备注和时间。未知答案写“材料未提供/需补实验”，不能编造。
+6. 执行 `--profile organization`，检查实际页数、主页计时、QA 引用和逐页 PNG。若信息密度或时长不合，优先重排与删减，不通过极小字号硬塞；每次取舍写入 version changes，并核对 evidence map、diff、验证报告和 result。
 
-按报告目标、听众、时长与页数重排材料：每页一个唯一主张并标注证据强度，附问答准备，取舍过程可复核。
+```bash
+S=/skills/weekly-skill
+python "$S/scripts/academic_ppt.py" prepare --input /input --work /app/work
+# Agent 阅读实际材料后创建 /app/work/presentation_spec.json
+python "$S/scripts/run_case.py" --input /input --work /app/work --output /app/output \
+  --spec /app/work/presentation_spec.json --profile organization
+```
 
-## When to use
+先阅读 `references/organization-playbook.md`、`references/spec-schema.md`、`references/execution.md`。脚本不联网、不安装依赖；缺软件、材料不可读或时间约束冲突时输出诚实 failed/partial 和可操作诊断。
 
-用户要求把同一份研究材料改造成面向评委/组会/评审、且时长与页数匹配的学术汇报，并需要问答准备时使用。
+## 完成与边界
 
-## Domain method
-
-听众/时长/页数设定读取（缺失则明确假设）→ 听众适配叙事顺序 → 页级唯一主张与证据强度判定 → 时长分配 → 问答与备用页绑定 → 可编辑 pptx + 讲稿备注 + 逐页证据映射 + 预览。
-
-## Runtime workflow
-
-1. Run `python scripts/pipeline.py inspect --input /input --work /app/work --output /app/output` immediately. It indexes every real input file and writes an honest partial `result.json`. If `task.md` requires `/app/submission/SKILL.md`, the pipeline copies this installed Skill there unchanged.
-2. Read `/app/work/manifest.json`, `/app/work/source_blocks.json` and `/app/work/task.md`. Only facts present in those real files may enter a deliverable. Never use a filename, label or topic name as a substitute for reading content.
-3. Run `python scripts/pipeline.py build --work /app/work --output /app/output`. This deterministic pipeline applies the domain method above and writes every artifact listed under Outputs.
-4. Run `python scripts/pipeline.py validate --work /app/work --output /app/output`. Read `/app/output/validation_report.json` and fix any real failure by re-running build; if a failure cannot be resolved, keep `partial`/`blocked` and describe it in `uncertainty`.
-5. Run `python scripts/pipeline.py finalize --work /app/work --output /app/output`. The resulting `result.json` keeps every original `output_contract` field plus `case_id`, `status`, `sources`, `uncertainty`, `change_records`, `artifacts` and `validation`.
-6. Re-read `result.json` and verify every artifact path really exists. Never claim success when validation failed, a required renderer was unavailable, or a source file could not be parsed.
-
-## Inputs
-
-`/input/case.json` (may contain `output_contract`), `/input/task.md`, and the real material files supplied by the organizer (PDF, text, CSV/TSV, JSON, images, starting deck or template). PDF text uses PyMuPDF then `pdftotext`; scanned PDFs require an available OCR tool and are otherwise marked `blocked`/`unverified`.
-
-## Outputs
-
-deck/presentation.pptx, deck/slide_model.json, deck/master_layout_map.json, deck/evidence_map.json, deck/speaker_notes.md, deck/export_check.json, previews/slide_*.png
-
-Plus `result.json` and `validation_report.json` under `/app/output`. All editable figure/slide sources keep selectable Unicode text; PNG files are real rasterizations of the same primitive/slide model (layout previews), and a PDF is produced by an available renderer or by the bundled stdlib exporter with its limitation recorded.
-
-## Failure handling
-
-- Missing `case.json`, empty `task.md`, unreadable PDF, missing numeric table, absent organizer template, or missing Office renderer are recorded as uncertainty; status is downgraded rather than overstated.
-- No scientific entity, value, unit, figure number, benchmark score or software state is invented. A partial result must identify its limits.
-- All bundled validators use Python 3.9+ standard library only. Optional `python-pptx`, `cairosvg`, `rsvg-convert`, `inkscape`, `soffice` and PyMuPDF are used when present and their absence is disclosed.
-
-## Minimal example
-
-`examples/minimal.json` is synthetic and explicitly not an official case result. Verify with `python scripts/pipeline.py selftest` and `python scripts/specialist.py --selftest`.
-
-## Submission boundary
-
-Submit only this Skill and its UTF-8 text resources. The organizer supplies the three fixed cases, the baseline comparison and the evaluation results. Do not bundle prepared formal answers, hidden-case outputs, invented scores, credentials or fabricated traces. `SUBMISSION.md` explains the work; put a real public `GITHUB_URL.txt` in the submission root only after the linked directory is publicly readable.
+脚本检查结构、引用和时间，不自动证明叙事适合真实听众或回答在科学上充分；必须在不确定性中保留这类判断。主结果和备用页均须真实渲染。完整接口、状态、合成示例与测试见 references、`examples/synthetic/`、`tests/`。

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "kind": "relationship_schematic",
+  "title": "SYNTHETIC — source-bound relationship example",
+  "canvas": {"width": 1000, "height": 560, "dpi": 150, "background": "#ffffff"},
+  "sources": [
+    {"id": "S1", "path": "task.md", "locator": "paragraph 1", "evidence": "Preserve the stated direction and grouping; do not add operations."},
+    {"id": "S2", "path": "material.md", "locator": "paragraph 1, sentences 1–2", "evidence": "The Example System contains a Sample Module. The Sample Module sends a prepared sample to the Detector."}
+  ],
+  "groups": [
+    {"id": "system", "label": "Example System", "kind": "container", "x": 60, "y": 95, "w": 430, "h": 300, "source_ids": ["S2"]}
+  ],
+  "nodes": [
+    {"id": "module", "label": "Sample Module", "group": "system", "x": 270, "y": 250, "w": 190, "h": 80, "source_ids": ["S2"]},
+    {"id": "detector", "label": "Detector", "x": 750, "y": 250, "w": 180, "h": 80, "source_ids": ["S2"]}
+  ],
+  "edges": [
+    {"id": "flow1", "from": "module", "to": "detector", "type": "flow", "label": "prepared sample", "source_ids": ["S2"]}
+  ],
+  "texts": [],
+  "metadata": {"assumptions": [], "uncertainties": []},
+  "changes": [
+    {"action": "create", "target": "nodes/edges", "before": null, "after": "two nodes and one directed flow", "reason": "Synthetic material statements", "source_ids": ["S2"]}
+  ]
+}

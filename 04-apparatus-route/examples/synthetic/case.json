@@ -1,0 +1,4 @@
+{
+  "case_id": "synthetic-workflow-001",
+  "output_contract": {"primary_format": "editable_svg", "required_previews": ["pdf", "png"]}
+}

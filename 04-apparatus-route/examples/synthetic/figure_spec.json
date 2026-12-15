@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "kind": "apparatus_workflow",
+  "title": "SYNTHETIC — ports and material-flow example",
+  "canvas": {"width": 1150, "height": 520, "dpi": 150},
+  "sources": [
+    {"id": "S1", "path": "task.md", "locator": "paragraph 1", "evidence": "Preserve port bindings, flow direction and step order; do not add conditions."},
+    {"id": "S2", "path": "material.md", "locator": "paragraph 1, all sentences", "evidence": "Step 1 is Pump P. Step 2 is Reactor R. Step 3 is Collector C. Pump P outlet connects to Reactor R inlet; Reactor R outlet connects to Collector C inlet. Material flows in that order."}
+  ],
+  "nodes": [
+    {"id": "pump", "label": "Pump P", "step": 1, "ports": ["outlet"], "shape": "circle", "x": 210, "y": 260, "w": 140, "h": 100, "source_ids": ["S2"]},
+    {"id": "reactor", "label": "Reactor R", "step": 2, "ports": ["inlet", "outlet"], "shape": "cylinder", "x": 570, "y": 260, "w": 170, "h": 130, "source_ids": ["S2"]},
+    {"id": "collector", "label": "Collector C", "step": 3, "ports": ["inlet"], "shape": "rounded", "x": 920, "y": 260, "w": 170, "h": 100, "source_ids": ["S2"]}
+  ],
+  "edges": [
+    {"id": "line1", "from": "pump", "to": "reactor", "from_port": "outlet", "to_port": "inlet", "type": "material", "label": "material", "source_ids": ["S2"]},
+    {"id": "line2", "from": "reactor", "to": "collector", "from_port": "outlet", "to_port": "inlet", "type": "material", "label": "material", "source_ids": ["S2"]}
+  ],
+  "metadata": {"assumptions": [], "uncertainties": []},
+  "changes": [{"action": "create", "target": "apparatus", "before": null, "after": "three numbered components and two port-bound material flows", "reason": "Synthetic assembly description", "source_ids": ["S2"]}]
+}

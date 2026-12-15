@@ -1,26 +1,13 @@
-# SUBMISSION.md — 实验装置与技术路线图
-
-Challenge ID: `challenge-9034312d` | Station: https://play.bohrium.com/station/zzu/p2
+# 作品说明
 
 ## 好任务
 
-把装置清单与工艺描述解析成实体—连接—步骤—流向中间表示，再画出部件、连接、顺序、编号都可核对的技术路线图。 现有基础 Agent 的典型失败是：把材料里的实体、数值、图表编号或页级结论按印象改写；只留下一张无法继续编辑的位图/截图；图例、模板、母版与导出参数说不清来源；改一处就要整份重做。本 Skill 把这条链路做成可复跑、可逐项复核的确定性流程，因此值得做。
+解决实验装置和技术路线图中部件连接无依据、端口与材料流向错配、步骤编号和正文顺序不一致，以及源文件不可编辑的问题，不判断实验方案本身是否安全或合理。
 
 ## 好作品
 
-- **怎么用**：按 `SKILL.md` 的 Runtime workflow 依次执行 `inspect → build → validate → finalize`。平台把 Skill 装到 `/skills/weekly-skill` 后用三个固定案例运行。
-- **关键流程**：步骤编号与连接动词识别 → 实体/连接/步骤/流向四表 → 按步骤分阶段布局 → 部件框与流向箭头单调编号 → 图例与颜色映射 → 可编辑源+预览+导出+编辑重绘。
-- **输入**：`/input/case.json`、`task.md` 与组织方提供的真实材料（不按标签臆造内容）。
-- **输出**：figure/figure.svg, figure/figure.png, figure/figure.pdf, figure/primitive_model.json, figure/data_binding.json, figure/export_check.json, figure/redraw_check.json, figure/redraw/*；另有 `result.json`（保留全部 `output_contract` 字段、`case_id`、状态、来源、不确定性、变更记录、产物清单）与 `validation_report.json`。
-- **适用条件**：材料可读、有可抽取的实体/数值/章节时给出完整结果；材料缺失时明确降级为 `partial` 并写明缺失项。不适用于生成材料之外的科学结论、统计检验或艺术化配图。
+spec 支持部件端口、材料/能量/信息流向、顺序、依赖、回流和阶段分组。专用校验检查端点、端口声明、步骤唯一性和序列冲突；脚本生成真实分层可编辑 SVG、PDF/PNG、来源映射、修改记录、验证报告和保留输入合同的结果 JSON。
 
 ## 好效果
 
-本包**没有**自行生成与基础 Agent 的对照分数，也不虚构任何 benchmark 结果——平台会用相同案例、相同条件运行基础 Agent 与加载本 Skill 的 Agent 并给出对照评测。可本地复核的效果证据是：
-
-- `pipeline.py selftest` 与 `specialist.py --selftest` 通过（只证明脚本可运行）；
-- 每个图元/页面都带 `source_id`、`paragraph_id`、`quote`，检查器逐项验证引文确实出现在真实材料中；
-- 可编辑源文件、真实 PNG 预览、PDF 导出与导出检查清单齐备；
-- 一次真实的源数据/标签编辑后整图重绘，`figure/redraw_check.json` 记录只变动一个图元；PPT 轨道另有逐页签名与版本差异记录。
-
-最终质量与增益以平台固定案例、白板对照和可核验记录为准。
+6 项合成测试覆盖完整导出、确定性、失败处理、缺失 spec 和带不确定性部分结果，均已通过。未使用正式案例。通用形状不代表工程比例或 CAD；接口物理兼容性、实验安全及未提供的装配条件不会被自动推断。

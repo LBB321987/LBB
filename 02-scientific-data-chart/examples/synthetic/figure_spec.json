@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "kind": "data_chart",
+  "title": "SYNTHETIC — exact-cell grouped bar example",
+  "canvas": {"width": 1000, "height": 620, "dpi": 150},
+  "sources": [
+    {"id": "S1", "path": "task.md", "locator": "paragraph 1", "evidence": "Keep Condition on the x axis, Response in a.u. on the y axis, and distinguish Series A and Series B."},
+    {"id": "S2", "path": "data.csv", "locator": "columns condition,response,series; data rows 1–4", "evidence": "control 1.2 A; treated 2.0 A; control 1.5 B; treated 2.7 B"}
+  ],
+  "charts": [{
+    "type": "bar", "title": "Source values only; no inference",
+    "region": {"x": 55, "y": 80, "w": 880, "h": 440},
+    "x": {"label": "Condition"}, "y": {"label": "Response", "unit": "a.u.", "min": 0},
+    "legend_labels": ["Series A", "Series B"],
+    "series": [
+      {"name": "Series A", "color": "#2563eb", "source_ids": ["S2"], "data": [
+        {"x": "control", "y": 1.2, "source_id": "S2", "source_path": "data.csv", "row": 1, "column": "response", "x_column": "condition"},
+        {"x": "treated", "y": 2.0, "source_id": "S2", "source_path": "data.csv", "row": 2, "column": "response", "x_column": "condition"}
+      ]},
+      {"name": "Series B", "color": "#e11d48", "source_ids": ["S2"], "data": [
+        {"x": "control", "y": 1.5, "source_id": "S2", "source_path": "data.csv", "row": 3, "column": "response", "x_column": "condition"},
+        {"x": "treated", "y": 2.7, "source_id": "S2", "source_path": "data.csv", "row": 4, "column": "response", "x_column": "condition"}
+      ]}
+    ]
+  }],
+  "metadata": {"assumptions": [], "uncertainties": []},
+  "changes": [{"action": "create", "target": "chart series", "before": null, "after": "four bars mapped to four CSV rows", "reason": "Synthetic task and data.csv", "source_ids": ["S1", "S2"]}]
+}
